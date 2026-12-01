@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AnimePlay — descubra, explore e salve seus animes favoritos.">
+  <title>AnimePlay — Explore seu próximo anime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="AnimePlay início"><img class="brand-logo" src="assets/animeplay-logo.png" alt="Símbolo AnimePlay"><span>ANIME<span class="brand-accent">PLAY</span></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a class="nav-link active" href="#inicio" data-view="all">Início</a>
+      <a class="nav-link" href="#catalogo" data-view="all">Explorar</a>
+      <a class="nav-link" href="#catalogo" data-view="favorites">Minha lista <span class="fav-count" id="favCount">0</span></a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Abrir navegação">☰</button>
+    <div class="header-note"><span class="status-dot"></span> Seu universo de animes</div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="eyebrow-line"></span DESTAQUE DA SEMANA</span>
+        <p class="hero-kicker">UMA NOVA JORNADA COMEÇA AQUI</p>
+        <h1 id="heroTitle">Encontre seu<br><span>próximo universo.</span></h1>
+        <p class="hero-description">Explore histórias incríveis, descubra novos mundos e monte sua própria lista de animes.</p>
+        <label class="hero-search" aria-label="Pesquisar no catálogo"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Pesquise seu anime favorito..." aria-label="Buscar anime pelo nome"><kbd>⌘ K</kbd></label>
+        <div class="hero-actions"><a class="button button-primary" href="#catalogo">Explorar catálogo <span>↗</span></a><button class="button button-ghost" id="heroDetails">Sobre o AnimePlay</button></div>
+        <div class="hero-meta"><span>✦ Catálogo demonstrativo</span><span>•</span><span>Atualizado para você</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-symbol">界</div><div class="hero-stamp">ANIME<br>UNIVERSE</div><div class="hero-art-caption">DESCUBRA · EXPLORE · FAVORITE</div></div>
+      <div class="hero-bottom"><span>01 / 03</span><div class="hero-progress"><i></i></div><span>SCROLL PARA EXPLORAR ↓</span></div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span SEU PRÓXIMO FAVORITO</span><h2 id="catalogTitle">Explore o catálogo<span>.</span></h2><p>Histórias para todos os estilos e momentos.</p></div><div class="catalog-total"><strong id="resultCount">06</strong><span> TÍTULOS</span></div></div>
+      <div class="toolbar"><div class="filters" id="genreFilters" aria-label="Filtrar por gênero"><button class="filter active" data-genre="Todos">Todos</button><button class="filter" data-genre="Ação">Ação</button><button class="filter" data-genre="Aventura">Aventura</button><button class="filter" data-genre="Fantasia">Fantasia</button><button class="filter" data-genre="Drama">Drama</button></div></div>
+      <div class="anime-grid" id="animeGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>Nenhum anime encontrado</h3><p>Tente outro nome ou escolha um gênero diferente.</p><button class="button button-ghost" id="clearFilters">Limpar filtros</button></div>
+    </section>
+    <section class="feature-strip"><div class="feature-icon">✦</div><div><span class="eyebrow">SUA LISTA, SEU UNIVERSO</span><h2>Achou interessante? <span>Salve para depois.</span></h2><p>Marque seus títulos favoritos e encontre tudo em um só lugar.</p></div><a href="#catalogo" class="text-link" data-view="favorites">Ver minha lista <span>→</span></a></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><img class="brand-logo" src="assets/animeplay-logo.png" alt="Símbolo AnimePlay"><span>ANIME<span class="brand-accent">PLAY</span></span></a><p>Um universo de histórias esperando por você.</p><span class="footer-copy">© 2026 ANIMEPLAY · PROJETO MVP</span></footer>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle"><button class="dialog-close" id="closeDialog" aria-label="Fechar detalhes">×</button><div class="detail-cover" id="detailCover"><span class="detail-cover-kanji" id="detailKanji"></span><span class="detail-cover-label">ANIMEPLAY COLLECTION</span></div><div class="detail-body"><span class="eyebrow">DETALHES DO TÍTULO</span><h2 id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div><p id="detailDescription"></p><div class="detail-actions"><button class="button button-primary" id="detailFavorite">♡ Adicionar à lista</button><button class="button button-ghost" id="watchNotice">▶ Assistir em breve</button></div><p class="dialog-note">O player de episódios não faz parte desta versão demonstrativa.</p></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
